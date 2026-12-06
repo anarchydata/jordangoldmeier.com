@@ -106,3 +106,23 @@ article, .group, .entries li { margin: 0 0 1.4rem; }
 .writing-list li { margin: 0 0 .85rem; }
 .writing-detail { font-size: .92rem; color: #515047; }
 .writing-links { display: inline; }
+
+.menu-toggle { display: none; }
+@media screen {
+  .site-header { position: relative; }
+  .site-header nav { align-items: flex-start; }
+  .site-header nav a { flex: none; white-space: nowrap; }
+  .site-header.compact .menu-toggle {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer;
+  }
+  .menu-toggle:hover, .menu-toggle:focus-visible { color: #a00000; }
+  .compact .social-links { align-self: center; }
+  .site-header.compact nav {
+    position: absolute; top: 100%; left: 0; z-index: 2;
+    flex-flow: column nowrap; row-gap: 0; min-width: 10rem;
+    padding: .4rem 1rem; background: #fffff8; border: 1px solid #d7d6cf;
+  }
+  .site-header.compact nav a { display: block; padding-block: .35rem; }
+  .site-header.compact .menu-toggle[aria-expanded="false"] + nav { visibility: hidden; }
+}
