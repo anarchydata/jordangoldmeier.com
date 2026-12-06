@@ -27,10 +27,10 @@ h2 { font-size: 2.45rem; font-style: italic; margin: 0 0 1.25rem; }
 h3 { font-size: 1.45rem; margin: 0 0 .4rem; }
 h4 { font-size: 1.17rem; margin: 0 0 .3rem; }
 p { margin: 0 0 1rem; }
-.intro { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 13rem); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
-.bio { font-size: 1.14rem; line-height: 1.52; }
-aside { font-size: .88rem; overflow-wrap: anywhere; }
-aside img { width: 100%; height: auto; display: block; margin-bottom: .7rem; }
+.intro { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 13rem); grid-template-areas: "bio portrait" "bio contact"; grid-template-rows: auto 1fr; gap: .7rem clamp(1.5rem, 5vw, 4rem); align-items: start; }
+.bio { grid-area: bio; font-size: 1.14rem; line-height: 1.52; }
+.intro aside { grid-area: contact; font-size: .88rem; overflow-wrap: anywhere; }
+.portrait { grid-area: portrait; width: 100%; height: auto; display: block; }
 aside p { margin: 0; }
 .profiles { margin-top: .3rem; gap: .35rem; }
 section { scroll-margin-top: 1.6rem; margin-top: 3.5rem; }
@@ -66,9 +66,8 @@ article, .group, .entries li { margin: 0 0 1.4rem; }
   header { padding-top: 1.2rem; }
   nav { gap: .45rem 1rem; }
   main { padding-top: 1.8rem; }
-  .intro { grid-template-columns: 1fr; gap: .5rem; }
-  aside { display: flow-root; }
-  aside img { float: left; width: 5.5rem; margin: 0 .9rem 0 0; }
+  .intro { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-areas: "portrait contact" "bio bio"; grid-template-rows: auto auto; gap: .5rem .9rem; align-items: center; }
+  .portrait { width: 5.5rem; }
   .entry-line, .cv-grid { display: block; }
   .project-grid article > a { width: 36%; margin-left: .7rem; }
 }
