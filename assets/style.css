@@ -49,7 +49,7 @@ article, .group, .entries li { margin: 0 0 1.4rem; }
 .book-heading { display: grid; grid-template-columns: clamp(4rem, 14vw, 5.4rem) 1fr; gap: 1.1rem; align-items: center; }
 .book-heading h3 { font-size: 1rem; line-height: 1.45; margin: 0 0 .25rem; }
 .book-cover { width: 100%; height: auto; max-height: 8.5rem; object-fit: contain; object-position: left center; }
-.university-label { margin: .85rem 0 .3rem; font-style: italic; }
+.university-label { margin: .85rem 0 .3rem; font-size: inherit; font-style: italic; line-height: inherit; }
 .book-schools { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
 .book-schools li { margin-bottom: .2rem; }
 .book-sources { display: inline; color: #515047; }
