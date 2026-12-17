@@ -6,9 +6,17 @@ const alertLine = form.querySelector('[role="alert"]');
 const curriculum = document.querySelector("#curriculum");
 const toggle = document.querySelector(".curriculum-toggle");
 
-toggle.addEventListener("click", () => {
-  curriculum.hidden = !curriculum.hidden;
-  toggle.setAttribute("aria-expanded", String(!curriculum.hidden));
+function setCurriculumOpen(open) {
+  curriculum.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+}
+
+toggle.addEventListener("click", () => setCurriculumOpen(curriculum.hidden));
+
+document.querySelector("[data-agenda]").addEventListener("click", () => {
+  setCurriculumOpen(true);
+  curriculum.focus({ preventScroll: true });
+  curriculum.scrollIntoView({ block: "start" });
 });
 
 for (const button of document.querySelectorAll("[data-waitlist]")) {

@@ -26,7 +26,9 @@ header p svg,.workshop-location svg{width:1.3em;height:1.3em;color:#dc361b}
 h1{margin:0 0 0 -.045em;font-weight:700;letter-spacing:-.071em;line-height:.98;font-size:5.86vw;color:#081b10}
 h1 strong{display:block;font-size:1.61em;letter-spacing:-.076em;line-height:.99;margin-bottom:.052em;color:#007039;font-weight:700}
 .hero p{font-size:clamp(1.18rem,1.94vw,3rem);letter-spacing:-.041em;line-height:1.4;margin:1.65vw 0 .85vw}
-.actions{font-size:clamp(1rem,1.24vw,1.65rem)}
+.actions{font-size:clamp(1rem,1.24vw,1.65rem);gap:.85em;flex-wrap:wrap;align-items:stretch}
+.actions .outline{font-size:inherit;color:var(--green);border-color:currentColor;background:var(--paper)}
+.actions .outline:hover{background:var(--forest);border-color:var(--forest);color:white}
 .solid{background:var(--green);color:white;font-size:inherit;padding:1.14em 1.85em}
 .solid:hover{background:var(--forest)}
 .part,.last{padding:clamp(75px,7.6vw,165px) var(--pad)}
@@ -76,7 +78,7 @@ h2{font-size:clamp(2.6rem,4.3vw,6.4rem);letter-spacing:-.07em;line-height:1.03}
 .curriculum-toggle:hover{text-decoration:underline;text-underline-offset:.16em}
 .curriculum-toggle svg{width:1em;height:1em;stroke-width:2.4;transition:transform .18s}
 .curriculum-toggle[aria-expanded=true] svg{transform:rotate(90deg)}
-.schedule table{grid-column:1/-1;width:100%;table-layout:fixed;border-collapse:collapse;margin-block:1.2em .7em;font-size:clamp(1.05rem,1.32vw,1.55rem);line-height:1.5;letter-spacing:-.018em}
+.schedule table{grid-column:1/-1;width:100%;table-layout:fixed;border-collapse:collapse;margin-block:1.2em .7em;scroll-margin-top:3em;font-size:clamp(1.05rem,1.32vw,1.55rem);line-height:1.5;letter-spacing:-.018em}
 .schedule th,.schedule td{padding:1em 0;vertical-align:top;text-align:left;overflow-wrap:anywhere}
 .schedule thead th{padding:0 0 .72em;font-weight:700}
 .schedule thead th:first-child{width:8%}
@@ -164,6 +166,6 @@ dialog .solid{width:100%;margin-top:1.4rem}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 @media(min-width:741px) and (max-width:920px){
- .actions .solid{font-size:.94rem}
+ .actions{font-size:.94rem}
  .copy{padding-bottom:13vw}
 }
