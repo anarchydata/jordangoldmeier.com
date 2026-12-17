@@ -105,10 +105,10 @@ details p{margin:0 0 1.6em!important;max-width:72ch}
 .last button{color:var(--ink);background:var(--lime);font-size:clamp(1rem,1.3vw,1.75rem)}
 .last button:hover{background:var(--paper)}
 #linkedin-consent{background:var(--forest);color:var(--paper);padding:0 var(--pad) 1.5rem;font-size:.875rem;line-height:1.5}
-#linkedin-consent:not([hidden]){display:flex;align-items:flex-start;gap:.65rem}
-#linkedin-consent input{flex:none;width:1.125rem;height:1.125rem;accent-color:var(--lime);margin:.1rem 0 0;padding:0;cursor:pointer}
-#linkedin-consent label{display:inline;font:inherit;cursor:pointer;margin:0}
-#linkedin-consent a{text-decoration:underline;text-underline-offset:.18em;white-space:nowrap;margin-left:.4em}
+#linkedin-consent:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem}
+#linkedin-consent a{text-decoration:underline;text-underline-offset:.18em;white-space:nowrap}
+#linkedin-consent button{border:1px solid currentColor;border-radius:6px;font-size:inherit;line-height:1.3;padding:.65em 1em;white-space:nowrap}
+#linkedin-consent button:hover{background:var(--paper);color:var(--forest)}
 [role=alert]{color:#ad3517}
 dialog{color:var(--ink);background:#fffbf0;border:none;border-radius:16px;max-width:min(460px,92vw);padding:0;width:100%}
 body:has(dialog[open]){overflow:hidden}

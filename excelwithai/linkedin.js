@@ -21,8 +21,8 @@
   }
 
   const row = document.getElementById('linkedin-consent');
-  const checkbox = document.getElementById('linkedin-opt-in');
-  if (!row || !checkbox) return;
+  const button = document.getElementById('linkedin-opt-in');
+  if (!row || !button) return;
 
   function storedConsent() {
     try { return localStorage.getItem(key) === 'Allow'; }
@@ -38,14 +38,16 @@
     location.reload();
   }
 
+  let consent = false;
   function apply(allowed) {
-    checkbox.checked = allowed;
+    consent = allowed;
+    button.textContent = allowed ? 'Withdraw consent' : 'Accept cookies';
     if (allowed) startInsight();
     else if (document.querySelector('script[src="' + src + '"]')) revoke();
   }
 
-  checkbox.addEventListener('change', () => {
-    const allowed = checkbox.checked;
+  button.addEventListener('click', () => {
+    const allowed = !consent;
     try { localStorage.setItem(key, allowed ? 'Allow' : 'Decline'); } catch {}
     apply(allowed);
   });
