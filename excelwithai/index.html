@@ -7,7 +7,7 @@
   <meta name="description" content="An in-person workshop with Jordan Goldmeier. Use AI to clean data, test Excel formulas and build a financial dashboard in Lisbon, Portugal.">
   <link rel="icon" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./style.css">
-  <script defer src="./workshop.js"></script>
+  <script defer src="./workshop.js?v=2"></script>
 </head>
 <body>
   <header id="top">
@@ -221,7 +221,9 @@
       <button data-close type="button" class="close" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
       <form action="https://ai-in-excel-lisbon.jpo645.chatgpt.site/api/waitlist" method="post">
         <h2 id="dialog-title">Join the waitlist</h2>
-        <p>We&#x27;ll let you know when this event opens.</p>
+        <p id="signup-instructions">We&#x27;ll let you know when this event opens.</p>
+        <input type="hidden" name="workshop" value="excel-lisbon">
+        <label hidden style="display:none">Website<input tabindex="-1" autocomplete="off" name="website"></label>
         <div class="names">
           <label>First name<input autocomplete="given-name" maxlength="100" required="" name="firstName"/></label>
           <label>Last name<input autocomplete="family-name" maxlength="100" required="" name="lastName"/></label>
