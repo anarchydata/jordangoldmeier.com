@@ -6,7 +6,7 @@
   <title>AI in Excel for Business &amp; Financial Analysts | Lisbon</title>
   <meta name="description" content="An in-person workshop with Jordan Goldmeier. Use AI to clean data, test Excel formulas and build a financial dashboard in Lisbon, Portugal.">
   <link rel="icon" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <script defer src="./workshop.js?v=2"></script>
 </head>
 <body>
@@ -239,7 +239,11 @@
       </div>
     </div>
   </dialog>
-  <div id="linkedin-consent"></div>
-  <script src="./linkedin.js" defer></script>
+  <div id="linkedin-consent" hidden>
+    <input id="linkedin-opt-in" type="checkbox" autocomplete="off">
+    <span><label for="linkedin-opt-in">Allow LinkedIn cookies to measure ad performance.</label>
+      <a href="https://www.linkedin.com/legal/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie policy</a></span>
+  </div>
+  <script src="./linkedin.js?v=2" defer></script>
 </body>
 </html>
