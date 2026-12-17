@@ -20,16 +20,18 @@
     document.head.append(script);
   }
 
-  const row = document.getElementById('linkedin-consent');
-  const button = document.getElementById('linkedin-opt-in');
-  if (!row || !button) return;
+  const banner = document.getElementById('linkedin-consent');
+  const accept = document.getElementById('linkedin-opt-in');
+  const decline = document.getElementById('linkedin-opt-out');
+  const saved = document.getElementById('cookie-choice');
+  const settings = document.getElementById('cookie-settings');
 
-  function storedConsent() {
-    try { return localStorage.getItem(key) === 'Allow'; }
-    catch { return false; }
+  function storedChoice() {
+    try { return localStorage.getItem(key); }
+    catch { return null; }
   }
 
-  // Reload on withdrawal so the third-party script can no longer collect events.
+  // A reload stops the Insight script after consent is withdrawn.
   function revoke() {
     for (const name of ['li_fat_id', 'ln_or', 'ln_fatsid']) {
       document.cookie = name + '=; Max-Age=0; Path=/; Secure';
@@ -38,25 +40,39 @@
     location.reload();
   }
 
-  let consent = false;
-  function apply(allowed) {
-    consent = allowed;
-    button.textContent = allowed ? 'Withdraw consent' : 'Accept cookies';
+  let allowed = false;
+  function apply(choice) {
+    const previous = allowed;
+    allowed = choice === 'Allow';
+    banner.hidden = allowed || choice === 'Decline';
+    saved.hidden = !banner.hidden;
+    settings.textContent = allowed ? 'Withdraw cookie consent' : 'Cookie settings';
     if (allowed) startInsight();
-    else if (document.querySelector('script[src="' + src + '"]')) revoke();
+    else if (previous) revoke();
   }
 
-  button.addEventListener('click', () => {
-    const allowed = !consent;
-    try { localStorage.setItem(key, allowed ? 'Allow' : 'Decline'); } catch {}
-    apply(allowed);
+  function choose(choice) {
+    try { localStorage.setItem(key, choice); } catch {}
+    apply(choice);
+  }
+
+  accept.addEventListener('click', () => choose('Allow'));
+  decline.addEventListener('click', () => choose('Decline'));
+  settings.addEventListener('click', () => {
+    if (allowed) {
+      choose('Decline');
+      return;
+    }
+    banner.hidden = false;
+    saved.hidden = true;
+    banner.scrollIntoView({block:'start'});
+    accept.focus({preventScroll:true});
   });
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) apply(storedConsent());
+    if (event.key === key || event.key === null) apply(storedChoice());
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) apply(storedConsent());
+    if (event.persisted) apply(storedChoice());
   });
-  apply(storedConsent());
-  row.hidden = false;
+  apply(storedChoice());
 })();

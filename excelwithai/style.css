@@ -104,11 +104,14 @@ details p{margin:0 0 1.6em!important;max-width:72ch}
 .last p{margin-top:.65em}
 .last button{color:var(--ink);background:var(--lime);font-size:clamp(1rem,1.3vw,1.75rem)}
 .last button:hover{background:var(--paper)}
-#linkedin-consent{background:var(--forest);color:var(--paper);padding:0 var(--pad) 1.5rem;font-size:.875rem;line-height:1.5}
-#linkedin-consent:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem}
-#linkedin-consent a{text-decoration:underline;text-underline-offset:.18em;white-space:nowrap}
-#linkedin-consent button{border:1px solid currentColor;border-radius:6px;font-size:inherit;line-height:1.3;padding:.65em 1em;white-space:nowrap}
-#linkedin-consent button:hover{background:var(--paper);color:var(--forest)}
+#linkedin-consent,#cookie-choice{background:var(--forest);color:var(--paper);font-size:.875rem;line-height:1.45}
+#linkedin-consent:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.5rem 1.25rem;padding:.55rem var(--pad);flex-wrap:wrap;text-align:center;text-wrap:balance}
+#linkedin-consent a,#cookie-settings{text-decoration:underline;text-underline-offset:.18em}
+.cookie-actions{display:flex;gap:.6rem}
+.cookie-actions button{padding:.48em 1em;border:1px solid currentColor;border-radius:6px;font-weight:700;line-height:1.3}
+.cookie-actions button:hover{background:var(--paper);color:var(--forest)}
+#cookie-choice{padding:0 var(--pad) 1.25rem}
+#cookie-settings{padding-block:.35rem}
 [role=alert]{color:#ad3517}
 dialog{color:var(--ink);background:#fffbf0;border:none;border-radius:16px;max-width:min(460px,92vw);padding:0;width:100%}
 body:has(dialog[open]){overflow:hidden}
