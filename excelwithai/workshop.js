@@ -34,7 +34,7 @@ modal.addEventListener("close", () => {
 // A readable JSON receipt is required before confirming the signup.
 async function writeSignup(url, fields) {
   const request = new AbortController();
-  const timer = setTimeout(() => request.abort(), 15000);
+  const timer = setTimeout(() => request.abort(), 30000);
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -59,11 +59,7 @@ form.addEventListener("submit", async event => {
   submit.textContent = "Saving…";
   alertLine.hidden = true;
   try {
-    let saved = await writeSignup(form.action, fields);
-    // The live site retains its previous, email-deduplicated store for outages.
-    if (!saved && form.dataset.backup) {
-      saved = await writeSignup(form.dataset.backup, fields);
-    }
+    const saved = await writeSignup(form.action, fields);
     if (!saved) {
       alertLine.textContent = "We couldn’t confirm your signup. Please try again or email jordan@anarchydata.com.";
       alertLine.hidden = false;
